@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intelligent Distribution — 全球策略報告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–ink: #0f0e0d;
+–ink2: #3a3835;
+–ink3: #7a7874;
+–paper: #faf8f5;
+–paper2: #f1ede6;
+–paper3: #e5dfd5;
+–accent: #1a4fd6;
+–accent2: #0f3299;
+–gold: #c8992a;
+–gold2: #f0c455;
+–teal: #0b7f6e;
+–coral: #c83c1e;
+–purple: #4832b8;
+–border: rgba(15,14,13,0.12);
+–border2: rgba(15,14,13,0.06);
+–ff-display: ‘DM Serif Display’, serif;
+–ff-body: ‘DM Sans’, sans-serif;
+–ff-mono: ‘JetBrains Mono’, monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: var(–ff-body);
+background: var(–paper);
+color: var(–ink);
+font-size: 16px;
+line-height: 1.7;
+overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+background: rgba(250,248,245,0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–border);
+display: flex; align-items: center; justify-content: space-between;
+padding: 0 2.5rem;
+height: 60px;
+}
+.nav-logo {
+font-family: var(–ff-mono);
+font-size: 13px; font-weight: 500;
+color: var(–ink2);
+letter-spacing: .04em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+font-size: 13px; color: var(–ink3);
+text-decoration: none;
+transition: color .2s;
+}
+.nav-links a:hover { color: var(–ink); }
+.nav-cta {
+font-size: 12px; font-weight: 500;
+background: var(–ink);
+color: var(–paper);
+padding: 7px 18px;
+border-radius: 4px;
+text-decoration: none;
+letter-spacing: .02em;
+transition: background .2s;
+}
+.nav-cta:hover { background: var(–ink2); }
+
+/* ─── HERO ─── */
+.hero {
+min-height: 100vh;
+display: flex; align-items: center;
+padding: 100px 2.5rem 80px;
+position: relative;
+overflow: hidden;
+}
+.hero-bg {
+position: absolute; inset: 0; z-index: 0;
+background:
+radial-gradient(ellipse 60% 50% at 80% 30%, rgba(26,79,214,0.07) 0%, transparent 70%),
+radial-gradient(ellipse 40% 40% at 15% 75%, rgba(200,153,42,0.08) 0%, transparent 60%);
+}
+.hero-grid {
+position: absolute; inset: 0; z-index: 0; opacity: .04;
+background-image:
+linear-gradient(var(–ink) 1px, transparent 1px),
+linear-gradient(90deg, var(–ink) 1px, transparent 1px);
+background-size: 60px 60px;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; width: 100%; }
+.hero-eyebrow {
+font-family: var(–ff-mono);
+font-size: 11px; font-weight: 500;
+letter-spacing: .12em; text-transform: uppercase;
+color: var(–accent);
+margin-bottom: 1.5rem;
+display: flex; align-items: center; gap: .75rem;
+}
+.hero-eyebrow::before {
+content: ‘’;
+display: block; width: 32px; height: 1px;
+background: var(–accent);
+}
+.hero-title {
+font-family: var(–ff-display);
+font-size: clamp(48px, 7vw, 96px);
+line-height: 1.0;
+color: var(–ink);
+margin-bottom: 1.5rem;
+}
+.hero-title em {
+font-style: italic;
+color: var(–accent);
+}
+.hero-subtitle {
+font-size: 18px; font-weight: 300;
+color: var(–ink2);
+max-width: 600px;
+line-height: 1.65;
+margin-bottom: 3rem;
+}
+.hero-stats {
+display: flex; gap: 3rem;
+border-top: 1px solid var(–border);
+padding-top: 2rem;
+flex-wrap: wrap;
+}
+.stat-item {}
+.stat-num {
+font-family: var(–ff-display);
+font-size: 36px;
+color: var(–ink);
+line-height: 1;
+}
+.stat-label {
+font-size: 12px; color: var(–ink3);
+margin-top: 4px;
+font-family: var(–ff-mono);
+}
+.hero-scroll {
+position: absolute; bottom: 40px; left: 50%;
+transform: translateX(-50%);
+display: flex; flex-direction: column; align-items: center; gap: 8px;
+color: var(–ink3); font-size: 11px; font-family: var(–ff-mono);
+letter-spacing: .08em;
+animation: bounce 2s ease-in-out infinite;
+}
+.hero-scroll svg { width: 16px; opacity: .5; }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+/* ─── SECTION SHARED ─── */
+section { padding: 100px 2.5rem; }
+.container { max-width: 1200px; margin: 0 auto; }
+.section-header { margin-bottom: 4rem; }
+.section-num {
+font-family: var(–ff-mono);
+font-size: 11px; font-weight: 500;
+letter-spacing: .12em;
+color: var(–ink3); text-transform: uppercase;
+margin-bottom: .75rem;
+}
+.section-title {
+font-family: var(–ff-display);
+font-size: clamp(32px, 4vw, 52px);
+line-height: 1.1;
+color: var(–ink);
+}
+.section-title em { font-style: italic; color: var(–accent); }
+.section-lead {
+font-size: 17px; color: var(–ink2);
+max-width: 620px; margin-top: 1rem;
+line-height: 1.7; font-weight: 300;
+}
+
+/* ─── PART 1: MARKET ─── */
+#market { background: var(–paper); }
+.kpi-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1px;
+background: var(–border);
+border: 1px solid var(–border);
+border-radius: 12px;
+overflow: hidden;
+margin-bottom: 4rem;
+}
+.kpi-cell {
+background: var(–paper);
+padding: 2rem 1.75rem;
+}
+.kpi-label {
+font-family: var(–ff-mono);
+font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+color: var(–ink3); margin-bottom: .75rem;
+}
+.kpi-val {
+font-family: var(–ff-display);
+font-size: 42px; color: var(–ink); line-height: 1;
+}
+.kpi-note {
+font-size: 12px; color: var(–ink3); margin-top: 6px;
+}
+.content-grid {
+display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+margin-bottom: 3rem;
+}
+.info-card {
+background: var(–paper2);
+border-radius: 10px; padding: 1.75rem;
+border: 1px solid var(–border);
+position: relative; overflow: hidden;
+}
+.info-card::before {
+content: ‘’; position: absolute;
+left: 0; top: 0; bottom: 0;
+width: 3px;
+}
+.info-card.blue::before { background: var(–accent); }
+.info-card.gold::before { background: var(–gold); }
+.info-card.teal::before { background: var(–teal); }
+.info-card.coral::before { background: var(–coral); }
+.info-card.purple::before { background: var(–purple); }
+.info-card-title {
+font-size: 14px; font-weight: 600;
+color: var(–ink); margin-bottom: .6rem;
+}
+.info-card-body {
+font-size: 14px; color: var(–ink2);
+line-height: 1.7;
+}
+.info-card-body b { font-weight: 600; color: var(–ink); }
+
+.evolution-row {
+display: grid; grid-template-columns: repeat(3,1fr);
+gap: 1.5rem; margin-bottom: 3rem;
+}
+.evo-item {
+padding: 2rem;
+border: 1px solid var(–border);
+border-radius: 10px;
+position: relative;
+}
+.evo-num {
+font-family: var(–ff-mono);
+font-size: 48px; font-weight: 500;
+color: var(–border); line-height: 1;
+margin-bottom: .5rem;
+}
+.evo-title {
+font-size: 15px; font-weight: 600;
+color: var(–ink); margin-bottom: .25rem;
+}
+.evo-period {
+font-family: var(–ff-mono);
+font-size: 10px; color: var(–ink3);
+letter-spacing: .08em; margin-bottom: .75rem;
+}
+.evo-desc {
+font-size: 13px; color: var(–ink2); line-height: 1.65;
+}
+.evo-item.active {
+background: var(–ink);
+border-color: var(–ink);
+}
+.evo-item.active .evo-num { color: rgba(255,255,255,.08); }
+.evo-item.active .evo-title,
+.evo-item.active .evo-period,
+.evo-item.active .evo-desc { color: rgba(255,255,255,.8); }
+.evo-item.active .evo-period { color: rgba(255,255,255,.4); }
+
+.gap-banner {
+background: linear-gradient(135deg, var(–accent) 0%, var(–accent2) 100%);
+color: white;
+border-radius: 12px;
+padding: 2.5rem 2.5rem;
+display: flex; align-items: center; gap: 2rem;
+margin-bottom: 3rem;
+}
+.gap-icon {
+font-size: 40px; flex-shrink: 0;
+}
+.gap-text { font-size: 15px; line-height: 1.7; }
+.gap-text strong { font-weight: 600; }
+
+/* ─── PART 2: SERVICE ─── */
+#service {
+background: var(–paper2);
+border-top: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+}
+.pipeline-wrap {
+margin-bottom: 4rem;
+}
+.pipeline-label {
+font-family: var(–ff-mono);
+font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+color: var(–ink3); margin-bottom: 1rem;
+}
+.pipeline-track {
+display: flex; gap: 0;
+border: 1px solid var(–border);
+border-radius: 10px;
+overflow: hidden;
+margin-bottom: .75rem;
+}
+.pipe-step {
+flex: 1;
+background: var(–paper);
+padding: .9rem .6rem;
+text-align: center;
+border-right: 1px solid var(–border);
+position: relative;
+transition: background .2s;
+cursor: default;
+}
+.pipe-step:last-child { border-right: none; }
+.pipe-step.ai-step { background: #eff2fe; }
+.pipe-step.ai-step:hover { background: #e4e8fd; }
+.pipe-icon { font-size: 18px; margin-bottom: 4px; }
+.pipe-name { font-size: 11px; font-weight: 600; color: var(–ink); }
+.pipe-sub { font-size: 10px; color: var(–ink3); margin-top: 2px; }
+.pipe-note {
+font-size: 11px; color: var(–ink3);
+text-align: right;
+font-style: italic;
+}
+
+.stage-grid {
+display: grid; grid-template-columns: 1fr 1fr;
+gap: 1.25rem;
+margin-bottom: 2rem;
+}
+.stage-card {
+background: var(–paper);
+border: 1px solid var(–border);
+border-radius: 10px;
+padding: 1.5rem 1.75rem;
+position: relative; overflow: hidden;
+}
+.stage-card::after {
+content: attr(data-stage);
+position: absolute; top: -8px; right: 16px;
+font-family: var(–ff-display);
+font-size: 80px; color: var(–border2);
+line-height: 1; user-select: none;
+}
+.stage-tag {
+display: inline-block;
+font-family: var(–ff-mono);
+font-size: 10px; font-weight: 500;
+letter-spacing: .08em; padding: 3px 8px;
+border-radius: 3px;
+margin-bottom: .6rem;
+}
+.tag-blue { background: #e6effd; color: var(–accent2); }
+.tag-teal { background: #e1f5ee; color: #0a5e50; }
+.tag-amber { background: #fef3d6; color: #7a5a00; }
+.tag-coral { background: #fdeae5; color: #8c2a10; }
+.tag-purple { background: #efedfe; color: var(–purple); }
+.stage-title {
+font-size: 15px; font-weight: 600;
+color: var(–ink); margin-bottom: .75rem;
+}
+.stage-rows { font-size: 13px; color: var(–ink2); line-height: 1.8; }
+.stage-rows b { font-weight: 600; color: var(–ink); }
+
+.moat-card {
+background: var(–ink);
+color: white;
+border-radius: 12px;
+padding: 2.5rem;
+margin-bottom: 2rem;
+}
+.moat-card h3 {
+font-family: var(–ff-display);
+font-size: 28px; margin-bottom: 1rem;
+line-height: 1.2;
+}
+.moat-card p {
+font-size: 15px; color: rgba(255,255,255,.75);
+line-height: 1.7; max-width: 700px;
+}
+.moat-card strong { color: white; }
+
+/* ─── PART 3: BIZ ─── */
+#biz { background: var(–paper); }
+.icp-grid {
+display: grid; grid-template-columns: 1fr 1fr;
+gap: 1.25rem; margin-bottom: 3rem;
+}
+.icp-card {
+border: 1px solid var(–border);
+border-radius: 10px; padding: 1.5rem;
+}
+.icp-head {
+font-size: 14px; font-weight: 600;
+color: var(–ink); margin-bottom: .6rem;
+}
+.icp-list {
+font-size: 13px; color: var(–ink2);
+line-height: 1.9;
+}
+
+.tier-grid {
+display: grid; grid-template-columns: repeat(3,1fr);
+gap: 1.25rem; margin-bottom: 3rem;
+}
+.tier-card {
+border: 1px solid var(–border);
+border-radius: 12px; padding: 1.75rem;
+background: var(–paper);
+position: relative;
+}
+.tier-card.featured {
+border: 2px solid var(–accent);
+background: #fafbff;
+}
+.tier-badge {
+position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+background: var(–accent);
+color: white;
+font-size: 10px; font-weight: 600;
+letter-spacing: .06em;
+padding: 3px 12px;
+border-radius: 20px;
+white-space: nowrap;
+}
+.tier-name {
+font-family: var(–ff-mono);
+font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+color: var(–ink3); margin-bottom: .5rem;
+}
+.tier-price {
+font-family: var(–ff-display);
+font-size: 40px; color: var(–ink); line-height: 1; margin-bottom: 4px;
+}
+.tier-unit { font-size: 12px; color: var(–ink3); margin-bottom: 1.25rem; }
+.tier-sep {
+border: none; border-top: 1px solid var(–border);
+margin-bottom: 1rem;
+}
+.tier-feat {
+font-size: 13px; color: var(–ink2);
+line-height: 2.0;
+}
+.tier-feat span::before { content: ’— ’; color: var(–ink3); }
+
+.addon-card {
+background: var(–paper2);
+border: 1px solid var(–border);
+border-radius: 10px; padding: 1.75rem;
+margin-bottom: 3rem;
+}
+.addon-title { font-size: 15px; font-weight: 600; color: var(–ink); margin-bottom: 1rem; }
+.addon-grid {
+display: grid; grid-template-columns: repeat(2,1fr);
+gap: .5rem 2rem;
+font-size: 13px; color: var(–ink2); line-height: 1.9;
+}
+.addon-grid b { font-weight: 600; color: var(–ink); }
+
+.rev-grid {
+display: grid; grid-template-columns: repeat(4,1fr);
+gap: 1.25rem; margin-bottom: 3rem;
+}
+.rev-card {
+border: 1px solid var(–border);
+border-radius: 10px; padding: 1.25rem;
+}
+.rev-head {
+font-size: 13px; font-weight: 600;
+color: var(–ink); margin-bottom: .5rem;
+}
+.rev-body {
+font-size: 12px; color: var(–ink2); line-height: 1.8;
+}
+
+.moat-points {
+display: grid; grid-template-columns: 1fr 1fr;
+gap: 1rem; margin-bottom: 3rem;
+}
+.moat-point {
+background: var(–paper2);
+border: 1px solid var(–border);
+border-radius: 8px; padding: 1.25rem;
+display: flex; gap: .75rem; align-items: flex-start;
+}
+.moat-dot {
+width: 6px; height: 6px;
+border-radius: 50%; background: var(–accent);
+margin-top: 8px; flex-shrink: 0;
+}
+.moat-text { font-size: 13px; color: var(–ink2); line-height: 1.6; }
+.moat-text b { font-weight: 600; color: var(–ink); }
+
+.finance-card {
+background: var(–ink);
+color: white;
+border-radius: 12px;
+padding: 2.5rem;
+display: grid; grid-template-columns: repeat(3,1fr);
+gap: 2rem;
+}
+.fin-year {
+border-left: 1px solid rgba(255,255,255,.12);
+padding-left: 1.5rem;
+}
+.fin-year:first-child { border-left: none; padding-left: 0; }
+.fin-label {
+font-family: var(–ff-mono);
+font-size: 10px; letter-spacing: .1em;
+color: rgba(255,255,255,.4); margin-bottom: .5rem;
+}
+.fin-num {
+font-family: var(–ff-display);
+font-size: 32px; color: var(–gold2);
+margin-bottom: .25rem; line-height: 1;
+}
+.fin-desc { font-size: 12px; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+/* ─── FOOTER ─── */
+footer {
+background: var(–ink);
+color: rgba(255,255,255,.4);
+padding: 3rem 2.5rem;
+text-align: center;
+font-size: 12px; font-family: var(–ff-mono);
+letter-spacing: .06em;
+line-height: 2;
+}
+footer a { color: rgba(255,255,255,.5); text-decoration: none; }
+
+/* ─── DIVIDERS ─── */
+.rule {
+border: none;
+border-top: 1px solid var(–border);
+margin: 3rem 0;
+}
+h3.sub {
+font-family: var(–ff-display);
+font-size: 24px; color: var(–ink);
+margin-bottom: 1.25rem; margin-top: 3rem;
+}
+h3.sub:first-child { margin-top: 0; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+nav { padding: 0 1.25rem; }
+.nav-links { display: none; }
+section { padding: 70px 1.25rem; }
+.hero { padding: 100px 1.25rem 60px; }
+.kpi-grid { grid-template-columns: 1fr 1fr; }
+.content-grid, .stage-grid, .icp-grid, .moat-points,
+.addon-grid { grid-template-columns: 1fr; }
+.evolution-row { grid-template-columns: 1fr; }
+.tier-grid { grid-template-columns: 1fr; }
+.rev-grid { grid-template-columns: 1fr 1fr; }
+.finance-card { grid-template-columns: 1fr; }
+.fin-year { border-left: none; border-top: 1px solid rgba(255,255,255,.12); padding-left: 0; padding-top: 1.25rem; }
+.fin-year:first-child { border-top: none; padding-top: 0; }
+.gap-banner { flex-direction: column; }
+.pipeline-track { flex-wrap: wrap; }
+.pipe-step { min-width: 80px; }
+}
+
+/* ─── ANIMATIONS ─── */
+.fade-in {
+opacity: 0; transform: translateY(24px);
+transition: opacity .6s ease, transform .6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-logo">ID / Strategy Report 2026</div>
+  <ul class="nav-links">
+    <li><a href="#market">全球現況</a></li>
+    <li><a href="#service">服務設計</a></li>
+    <li><a href="#biz">商業模型</a></li>
+  </ul>
+  <a class="nav-cta" href="#market">開始閱讀 ↓</a>
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">全球策略研究報告 · 2026</div>
+    <h1 class="hero-title">
+      Intelligent<br>
+      <em>Distribution</em>
+    </h1>
+    <p class="hero-subtitle">
+      從需求規格到智慧發布，以生成式 AI 重新定義軟體工程的全流程自動化——及其商業模型設計。
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">$430B</div>
+        <div class="stat-label">2025 全球 SaaS 市場規模</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">38.6%</div>
+        <div class="stat-label">AI SaaS 子市場 CAGR</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">75%</div>
+        <div class="stat-label">大型企業 AI 開發採用率 by 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="14" height="22" rx="7"/><circle cx="8" cy="7" r="2" fill="currentColor"/></svg>
+    SCROLL
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+
+<!-- PART 1: MARKET -->
+
+<!-- ═══════════════════════════════════════════ -->
+
+<section id="market">
+  <div class="container">
+
+```
+<div class="section-header fade-in">
+  <div class="section-num">Part 01 · Global Landscape</div>
+  <h2 class="section-title">Intelligent Distribution<br><em>全球現況</em></h2>
+  <p class="section-lead">Intelligent Distribution 是 DevOps 的下一演化形態，結合生成式 AI 與全 SDLC 自動化，正在重塑全球軟體交付市場。</p>
+</div>
+
+<!-- KPI -->
+<div class="kpi-grid fade-in">
+  <div class="kpi-cell">
+    <div class="kpi-label">全球 SaaS 市場規模（2025）</div>
+    <div class="kpi-val">$430B</div>
+    <div class="kpi-note">CAGR ~19%，預計 2034 年達 $1.48 兆</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">AI SaaS 子市場（2025→2030）</div>
+    <div class="kpi-val">$673B</div>
+    <div class="kpi-note">CAGR 38.6%，全市場成長最快細分</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">大型企業 AI 開發採用率</div>
+    <div class="kpi-val">75%</div>
+    <div class="kpi-note">Gartner 預測：2026 年達標</div>
+  </div>
+</div>
+
+<!-- 定義 -->
+<h3 class="sub fade-in">什麼是 Intelligent Distribution？</h3>
+<div class="content-grid fade-in">
+  <div class="info-card blue">
+    <div class="info-card-title">傳統定義（Software Distribution）</div>
+    <div class="info-card-body">將軟體打包、發佈、部署到目標環境的流程。傳統上包含：版本管理、套件管理（npm, pip, apt）、安裝程式、CDN 分發、更新機制。</div>
+  </div>
+  <div class="info-card gold">
+    <div class="info-card-title">現代演進（Intelligent Distribution = AI-Driven Delivery）</div>
+    <div class="info-card-body">結合 <b>CI/CD 自動化 + AIOps + 預測性分析</b>，使軟體從程式碼提交到生產環境的全過程具備「自學習、自修復、自優化」能力。代表廠商：Harness（$240M Series E）、OpenText Core SDP、GitLab Transcend。</div>
+  </div>
+</div>
+
+<!-- 三層進化 -->
+<h3 class="sub fade-in">與 DevOps 的關係：三層進化論</h3>
+<div class="evolution-row fade-in">
+  <div class="evo-item">
+    <div class="evo-num">01</div>
+    <div class="evo-title">DevOps</div>
+    <div class="evo-period">2009 – 2018</div>
+    <div class="evo-desc">打破開發與維運壁壘，以文化與流程改造為核心。Continuous Integration 開始普及。</div>
+  </div>
+  <div class="evo-item">
+    <div class="evo-num">02</div>
+    <div class="evo-title">CI/CD + GitOps</div>
+    <div class="evo-period">2018 – 2023</div>
+    <div class="evo-desc">自動化建置、測試、部署。60% 企業採用 GitOps（Forrester 2025）。Pipeline 成為標準配備。</div>
+  </div>
+  <div class="evo-item active">
+    <div class="evo-num">03</div>
+    <div class="evo-title">Intelligent Distribution</div>
+    <div class="evo-period">2023 – 現在</div>
+    <div class="evo-desc">AI 注入全 SDLC。Pipeline 自我生成、自我修復、預測失敗。Netflix、Microsoft、Google 已在此階段。</div>
+  </div>
+</div>
+
+<!-- 關聯點 -->
+<h3 class="sub fade-in">關鍵技術關聯點</h3>
+<div class="content-grid fade-in" style="grid-template-columns: 1fr 1fr 1fr;">
+  <div class="info-card teal">
+    <div class="info-card-title">預測分析</div>
+    <div class="info-card-body">分析歷史 build/deploy 數據，預測 bottleneck 和 release 風險，從被動應對轉為主動防禦。</div>
+  </div>
+  <div class="info-card blue">
+    <div class="info-card-title">Self-healing Pipeline</div>
+    <div class="info-card-body">偵測失敗 → AI 分析根因 → 建議修復方向 → 自動重試。Harness 已實現 PR merge 後數分鐘完成部署。</div>
+  </div>
+  <div class="info-card purple">
+    <div class="info-card-title">DevOps Assembly Lines</div>
+    <div class="info-card-body">自動理解應用架構、依賴關係與安全需求，生成最佳化 CI/CD pipeline，大幅降低 pipeline setup 時間。</div>
+  </div>
+</div>
+<div class="content-grid fade-in" style="grid-template-columns: 1fr 1fr;">
+  <div class="info-card gold">
+    <div class="info-card-title">Delivery Intelligence</div>
+    <div class="info-card-body">Harness 的 Software Delivery Knowledge Graph，將 security/workflow 檢查嵌入 SDLC 更早階段，讓每次發布更快、更安全。</div>
+  </div>
+  <div class="info-card coral">
+    <div class="info-card-title">Feature Flags + AI 實驗</div>
+    <div class="info-card-body">搭配 impact data 做漸進式發布，AI 評估每個 flag 開關對用戶體驗的影響，自動決策擴散或回滾。</div>
+  </div>
+</div>
+
+<!-- Gap -->
+<div class="gap-banner fade-in">
+  <div class="gap-icon">⚡</div>
+  <div class="gap-text">
+    <strong>市場缺口：</strong>AI 加速了程式碼生成，但<strong>測試、安全、部署流程仍高度依賴人工</strong>（Harness 研究報告）。現有工具解決「交付速度」，但<strong>需求規格 → 設計 → 程式碼生成</strong>這段上游仍缺乏智慧化整合。<br>
+    → <strong>機會點：打造覆蓋全 SDLC 的 Generative AI 原生 Intelligent Distribution 平台。</strong>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+
+<!-- PART 2: SERVICE -->
+
+<!-- ═══════════════════════════════════════════ -->
+
+<section id="service">
+  <div class="container">
+
+```
+<div class="section-header fade-in">
+  <div class="section-num">Part 02 · Service Design</div>
+  <h2 class="section-title">全新 Intelligent Distribution<br><em>服務架構</em></h2>
+  <p class="section-lead">不是「在 DevOps 中加入 AI」，而是以生成式 AI 為原生基礎，重新設計從需求到發布的完整軟體工程流程。</p>
+</div>
+
+<!-- Pipeline -->
+<div class="pipeline-wrap fade-in">
+  <div class="pipeline-label">七層 GenAI-Native 自動化 Pipeline</div>
+  <div class="pipeline-track">
+    <div class="pipe-step ai-step">
+      <div class="pipe-icon">💬</div>
+      <div class="pipe-name">需求規格</div>
+      <div class="pipe-sub">AI 生成</div>
+    </div>
+    <div class="pipe-step ai-step">
+      <div class="pipe-icon">🗂</div>
+      <div class="pipe-name">設計規格</div>
+      <div class="pipe-sub">AI 生成</div>
+    </div>
+    <div class="pipe-step ai-step">
+      <div class="pipe-icon">💻</div>
+      <div class="pipe-name">Coding</div>
+      <div class="pipe-sub">AI 生成</div>
+    </div>
+    <div class="pipe-step ai-step">
+      <div class="pipe-icon">🧪</div>
+      <div class="pipe-name">Testing</div>
+      <div class="pipe-sub">AI 自動化</div>
+    </div>
+    <div class="pipe-step ai-step">
+      <div class="pipe-icon">🔁</div>
+      <div class="pipe-name">CI/CD</div>
+      <div class="pipe-sub">自癒 Pipeline</div>
+    </div>
+    <div class="pipe-step ai-step">
+      <div class="pipe-icon">🚀</div>
+      <div class="pipe-name">Distribution</div>
+      <div class="pipe-sub">智慧發布</div>
+    </div>
+    <div class="pipe-step ai-step">
+      <div class="pipe-icon">📊</div>
+      <div class="pipe-name">Monitor</div>
+      <div class="pipe-sub">自學習回饋</div>
+    </div>
+  </div>
+  <div class="pipe-note">所有階段均由 GenAI 驅動，人工僅負責 Gate Review 關鍵節點</div>
+</div>
+
+<!-- Stages -->
+<h3 class="sub fade-in">各階段詳細設計</h3>
+<div class="stage-grid fade-in">
+  <div class="stage-card" data-stage="1">
+    <span class="stage-tag tag-blue">Stage 01</span>
+    <div class="stage-title">智慧需求規格（AI Requirements Agent）</div>
+    <div class="stage-rows">
+      <b>輸入：</b>自然語言描述、業務目標、歷史 backlog<br>
+      <b>AI 能力：</b>自動生成 User Stories、Acceptance Criteria、PRD 文件；衝突偵測；依賴分析<br>
+      <b>輸出：</b>結構化需求規格（JSON/Markdown），可直接進入下一階段<br>
+      <b>人工介入點：</b>業務優先級確認（Product Owner Gate）
+    </div>
+  </div>
+  <div class="stage-card" data-stage="2">
+    <span class="stage-tag tag-teal">Stage 02</span>
+    <div class="stage-title">智慧設計規格（AI Architecture Agent）</div>
+    <div class="stage-rows">
+      <b>AI 能力：</b>根據需求自動生成系統架構圖、API 設計、資料庫 Schema、UI/UX wireframe<br>
+      <b>技術：</b>RAG 從組織歷史設計庫學習最佳實踐；自動評估技術債風險<br>
+      <b>輸出：</b>Architecture Decision Records（ADR）、OpenAPI spec、ER diagram<br>
+      <b>人工介入點：</b>架構審查（Tech Lead Gate）
+    </div>
+  </div>
+  <div class="stage-card" data-stage="3">
+    <span class="stage-tag tag-amber">Stage 03</span>
+    <div class="stage-title">AI Coding Agent（程式碼生成）</div>
+    <div class="stage-rows">
+      <b>能力：</b>從設計規格自動生成程式碼、單元測試、API 文件；多語言支援<br>
+      <b>特色：</b>組織內 Coding Style 學習；Security scanning 內建；Code Review AI 自動執行<br>
+      <b>整合：</b>直接提交 PR 到 Git，附帶自動生成的變更說明<br>
+      <b>人工介入點：</b>Code Review（可選，高風險功能必審）
+    </div>
+  </div>
+  <div class="stage-card" data-stage="4">
+    <span class="stage-tag tag-coral">Stage 04</span>
+    <div class="stage-title">AI Testing Agent（智慧測試）</div>
+    <div class="stage-rows">
+      <b>能力：</b>根據需求規格自動生成測試案例；風險優先排序；自癒測試（self-healing）<br>
+      <b>覆蓋：</b>Unit / Integration / E2E / Performance / Security / Chaos testing<br>
+      <b>AI 特色：</b>歷史失敗模式學習；預測哪些變更最容易造成 regression<br>
+      <b>輸出：</b>測試報告 + Risk Score + 建議修復方向
+    </div>
+  </div>
+  <div class="stage-card" data-stage="5">
+    <span class="stage-tag tag-blue">Stage 05</span>
+    <div class="stage-title">AI CI/CD Engine（自癒 Pipeline）</div>
+    <div class="stage-rows">
+      <b>革新點：</b>Pipeline 不再手動設定，由 AI 根據應用架構自動生成並持續優化<br>
+      <b>自癒能力：</b>Build 失敗 → AI 分析 root cause → 建議修復 → 自動重試<br>
+      <b>安全：</b>DevSecOps 內建，每次 deploy 前執行 vulnerability scan<br>
+      <b>速度：</b>PR merge 後數分鐘內完成全流程部署
+    </div>
+  </div>
+  <div class="stage-card" data-stage="6">
+    <span class="stage-tag tag-purple">Stage 06</span>
+    <div class="stage-title">Intelligent Distribution（智慧發布）</div>
+    <div class="stage-rows">
+      <b>發布策略：</b>AI 自動選擇最適發布策略（Canary / Blue-Green / Feature Flag）<br>
+      <b>預測性擴展：</b>根據流量預測自動調整資源（Predictive Scaling）<br>
+      <b>多雲 / 多地區：</b>智慧路由，自動選擇最低延遲節點<br>
+      <b>回滾決策：</b>監測異常指標 → AI 決策是否自動回滾，無需人工干預
+    </div>
+  </div>
+</div>
+<div class="stage-grid fade-in" style="grid-template-columns: 1fr;">
+  <div class="stage-card" data-stage="7">
+    <span class="stage-tag tag-teal">Stage 07</span>
+    <div class="stage-title">持續智慧監控（AIOps Feedback Loop）</div>
+    <div class="stage-rows">
+      <b>異常偵測：</b>ML 分析 logs / metrics / traces，在用戶受影響前發現問題<br>
+      <b>閉環學習：</b>每次 incident 的數據回饋至需求/設計/測試階段，持續改善整個 SDLC<br>
+      <b>DORA Metrics：</b>自動追蹤 Deployment Frequency、MTTR、Change Failure Rate<br>
+      <b>Insight Dashboard：</b>即時可視化整個 SDLC 的 flow 效率與風險
+    </div>
+  </div>
+</div>
+
+<!-- Moat -->
+<div class="moat-card fade-in">
+  <h3>🔑 差異化核心：<br>Organizational Intelligence Graph</h3>
+  <p>建立組織專屬知識圖譜，持續從歷史需求、設計決策、程式碼、測試結果、事故數據中學習。每個組織的 AI <strong>越用越聰明</strong>，形成其他競品無法複製的競爭護城河。現有競品（Harness、GitLab、OpenText）聚焦 CI/CD 往後的部分，本服務從<strong>「自然語言需求」就開始 AI 化</strong>，覆蓋整個 SDLC。</p>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+
+<!-- PART 3: BIZ MODEL -->
+
+<!-- ═══════════════════════════════════════════ -->
+
+<section id="biz">
+  <div class="container">
+
+```
+<div class="section-header fade-in">
+  <div class="section-num">Part 03 · Business Model</div>
+  <h2 class="section-title">Intelligent Distribution<br><em>商業模型</em></h2>
+  <p class="section-lead">混合訂閱 + 用量計費，目標 NRR > 120%，以數據飛輪建立長期競爭壁壘。</p>
+</div>
+
+<!-- ICP -->
+<h3 class="sub fade-in">定位與目標客群</h3>
+<div class="icp-grid fade-in">
+  <div class="icp-card">
+    <div class="icp-head">🎯 主力市場（ICP）</div>
+    <div class="icp-list">
+      50–5,000 人規模的技術型企業<br>
+      有 DevOps 基礎但資源有限的工程團隊<br>
+      數位轉型中的傳統企業 IT 部門<br>
+      政府機關、公部門軟體單位
+    </div>
+  </div>
+  <div class="icp-card">
+    <div class="icp-head">🔝 擴展市場</div>
+    <div class="icp-list">
+      大型企業（Enterprise 級別）<br>
+      ISV（獨立軟體廠商）<br>
+      系統整合商（SI）合作夥伴通路<br>
+      雲端平台（AWS / Azure / GCP）嵌入合作
+    </div>
+  </div>
+</div>
+
+<!-- Tiers -->
+<h3 class="sub fade-in">收費模型：混合式訂閱 + 用量計費</h3>
+<div class="tier-grid fade-in">
+  <div class="tier-card">
+    <div class="tier-name">Starter</div>
+    <div class="tier-price">$299</div>
+    <div class="tier-unit">/月，最多 5 位工程師</div>
+    <hr class="tier-sep">
+    <div class="tier-feat">
+      <div><span>需求 + 設計 AI Agent</span></div>
+      <div><span>基本 CI/CD 自動化</span></div>
+      <div><span>月 1,000 AI credits</span></div>
+      <div><span>社群支援</span></div>
+    </div>
+  </div>
+  <div class="tier-card featured">
+    <div class="tier-badge">最受歡迎</div>
+    <div class="tier-name">Pro</div>
+    <div class="tier-price">$999</div>
+    <div class="tier-unit">/月，最多 25 位工程師</div>
+    <hr class="tier-sep">
+    <div class="tier-feat">
+      <div><span>全 7 階段 AI Pipeline</span></div>
+      <div><span>自癒 CI/CD + 智慧發布</span></div>
+      <div><span>Org Intelligence Graph</span></div>
+      <div><span>月 5,000 AI credits</span></div>
+      <div><span>優先技術支援</span></div>
+    </div>
+  </div>
+  <div class="tier-card">
+    <div class="tier-name">Enterprise</div>
+    <div class="tier-price">客製</div>
+    <div class="tier-unit">無限工程師席位</div>
+    <hr class="tier-sep">
+    <div class="tier-feat">
+      <div><span>私有部署（On-premise）</span></div>
+      <div><span>專屬模型微調</span></div>
+      <div><span>SLA 99.99%</span></div>
+      <div><span>Professional Services</span></div>
+      <div><span>無限 AI credits</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add-on -->
+<div class="addon-card fade-in">
+  <div class="addon-title">用量計費附加（Add-on Usage Pricing）</div>
+  <div class="addon-grid">
+    <div><b>AI Credits：</b>每次 AI 生成需求/設計/程式碼消耗，超量 $0.05/credit</div>
+    <div><b>Pipeline 執行分鐘：</b>超出免費額度後 $0.008/分鐘</div>
+    <div><b>Distribution 流量：</b>大型企業按部署規模收費</div>
+    <div><b>Knowledge Graph 儲存：</b>$50/GB/月（Org 歷史知識庫）</div>
+  </div>
+</div>
+
+<!-- Rev Streams -->
+<h3 class="sub fade-in">收益來源（Revenue Streams）</h3>
+<div class="rev-grid fade-in">
+  <div class="rev-card">
+    <div class="rev-head">💰 主要收入</div>
+    <div class="rev-body">
+      SaaS 訂閱（預測 ARR 佔 65%）<br>
+      AI Credits 用量計費（25%）<br>
+      Enterprise 客製合約（10%）
+    </div>
+  </div>
+  <div class="rev-card">
+    <div class="rev-head">🤝 生態系收入</div>
+    <div class="rev-body">
+      SI / 代理商佣金（15–20% rev share）<br>
+      Marketplace 插件上架費<br>
+      雲端平台聯賣（AWS Marketplace）
+    </div>
+  </div>
+  <div class="rev-card">
+    <div class="rev-head">🎓 服務收入</div>
+    <div class="rev-body">
+      導入顧問（Professional Services）<br>
+      AI 模型微調服務<br>
+      教育訓練 / 認證計畫
+    </div>
+  </div>
+  <div class="rev-card">
+    <div class="rev-head">📊 數據收入（長期）</div>
+    <div class="rev-body">
+      匿名化 SDLC Benchmark 報告<br>
+      產業 Intelligence 訂閱<br>
+      （需客戶同意，合規前提下）
+    </div>
+  </div>
+</div>
+
+<!-- Moat -->
+<h3 class="sub fade-in">護城河與競爭策略</h3>
+<div class="moat-points fade-in">
+  <div class="moat-point">
+    <div class="moat-dot"></div>
+    <div class="moat-text"><b>數據飛輪：</b>客戶使用越久 → Org Intelligence Graph 越豐富 → AI 越準確 → 客戶更難離開，形成指數級黏性</div>
+  </div>
+  <div class="moat-point">
+    <div class="moat-dot"></div>
+    <div class="moat-text"><b>全流程整合：</b>競品（Harness、GitLab）聚焦 CI/CD，我們從需求規格就開始，覆蓋更長的價值鏈</div>
+  </div>
+  <div class="moat-point">
+    <div class="moat-dot"></div>
+    <div class="moat-text"><b>垂直化切入：</b>先攻 FinTech、GovTech、HealthTech 等高合規需求產業，建立不可取代的標竿案例</div>
+  </div>
+  <div class="moat-point">
+    <div class="moat-dot"></div>
+    <div class="moat-text"><b>生態系黏性：</b>與 GitHub、Jira、Slack、主流雲端深度整合，進入客戶工作流程核心，提升替換成本</div>
+  </div>
+</div>
+
+<!-- Finance -->
+<h3 class="sub fade-in">財務目標假設（3 年）</h3>
+<div class="finance-card fade-in">
+  <div class="fin-year">
+    <div class="fin-label">Year 01</div>
+    <div class="fin-num">$1.2M</div>
+    <div class="fin-desc">50 家 Pro 客戶<br>+ 5 家 Enterprise<br>ARR 目標</div>
+  </div>
+  <div class="fin-year">
+    <div class="fin-label">Year 02</div>
+    <div class="fin-num">$6M</div>
+    <div class="fin-desc">300 家 Pro<br>+ 30 家 Enterprise<br>+ 用量計費成長</div>
+  </div>
+  <div class="fin-year">
+    <div class="fin-label">Year 03</div>
+    <div class="fin-num">$20M+</div>
+    <div class="fin-desc">1,000 家 Pro<br>+ 100 家 Enterprise<br>+ 生態系收入</div>
+  </div>
+</div>
+<div style="font-size:13px;color:var(--ink3);margin-top:1rem;font-family:var(--ff-mono);letter-spacing:.03em;">
+  目標 NRR &gt; 120%（用量成長驅動） · Gross Margin &gt; 75%（SaaS 軟體結構）
+</div>
+```
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div>Intelligent Distribution · Strategy Report 2026</div>
+  <div>Research based on Harness, DORA, Gartner, Forrester, Axify, OpenText, DevOps.com data</div>
+  <div style="margin-top:1rem;opacity:.4;">Generated by Claude · Anthropic · 2026</div>
+</footer>
+
+<script>
+// Fade-in on scroll
+const faders = document.querySelectorAll('.fade-in');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+faders.forEach(f => obs.observe(f));
+
+// Nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur
+      ? 'var(--ink)' : '';
+  });
+});
+</script>
+
+</body>
+</html>
